@@ -1,0 +1,17 @@
+apiVersion: vmm.v4.nutanix.com/v1alpha1
+kind: VirtualMachineService
+metadata:
+  name: postgres-db
+  namespace: demo-app
+spec:
+  type: ClusterIP
+  selector:
+    matchLabels:
+      app: postgres-db
+  ports:
+    - port: 5432
+      protocol: TCP
+  endpointProbe:
+    enabled: true
+    dialTimeout: 1s
+    demoteThreshold: 3

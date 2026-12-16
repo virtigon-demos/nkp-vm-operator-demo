@@ -1,0 +1,48 @@
+apiVersion: vmm.v4.nutanix.com/v1alpha1
+kind: VirtualMachine
+metadata:
+  name: virt-demo-app-db
+  namespace: demo-app
+  labels:
+    app: postgres-db
+spec:
+  context:
+    name: virt-pc-dev
+  displayName: virt-demo-app-db
+  placement:
+    cluster:
+      type: name
+      name: nubera
+  compute:
+    numSockets: 2
+    numCoresPerSocket: 1
+    memorySize: 4Gi
+  bootConfiguration:
+    bootDisk:
+      source:
+        type: Image
+        image:
+          type: name
+          name: VIRT-Rocky-9-Base.latest.x86_64.qcow2
+      diskSize: 40Gi
+  network:
+    nics:
+      - name: eth0
+        networkInfo:
+          nicType: NORMAL_NIC
+          subnet:
+            type: name
+            name: development
+  storage:
+    flashMode: false
+    dataDisks:
+      - diskSize: 30Gi
+        deviceProperties:
+          adapterType: SCSI
+          deviceIndex: 1
+  guestCustomization:
+    type: CloudInit
+    secretRef:
+      name: virt-vm-cloud-init
+  outOfBandDriftPolicy: Report
+  powerState: "On"
